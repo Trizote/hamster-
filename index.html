@@ -43,11 +43,11 @@
 
       <form id="form-login" class="form-rosa" autocomplete="off">
         <label for="login-email">E-mail</label>
-        <input type="email" id="login-email" required autocomplete="username" placeholder="seu@email.com" />
+        <input type="email" id="login-email" required autocomplete="username" maxlength="160" placeholder="seu@email.com" />
 
         <label for="login-senha">Senha</label>
         <div class="campo-senha-wrap">
-          <input type="password" id="login-senha" required autocomplete="current-password" minlength="6" placeholder="••••••••" />
+          <input type="password" id="login-senha" required autocomplete="current-password" minlength="6" maxlength="128" placeholder="••••••••" />
           <button
             type="button"
             id="btn-toggle-senha"
@@ -193,13 +193,14 @@
           </select>
 
           <label for="suporte-descricao">Descrição (não inclua dados sensíveis ou pessoais desnecessários)</label>
-          <textarea id="suporte-descricao" name="descricao" rows="4" required placeholder="Descreva o bug, sugestão ou detalhe da imagem..."></textarea>
+          <textarea id="suporte-descricao" name="descricao" rows="4" required maxlength="1500" placeholder="Descreva o bug, sugestão ou detalhe da imagem..."></textarea>
 
           <label for="suporte-imagem-url">URL da imagem (opcional — link https://i.pinimg.com/...)</label>
           <input
             type="url"
             id="suporte-imagem-url"
             name="imagemUrl"
+            maxlength="300"
             placeholder="https://i.pinimg.com/736x/..."
           />
 
@@ -296,27 +297,29 @@
     } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
     (() => {
-      const SUPPORT_FIREBASE_CONFIG = {
-        apiKey: "AIzaSyDC114anmtVjoz-nVbaZLXqlztCw2UmGsA",
-        authDomain: "hamster-suporte-app.firebaseapp.com",
-        projectId: "hamster-suporte-app",
-        storageBucket: "hamster-suporte-app.firebasestorage.app",
-        messagingSenderId: "128983539106",
-        appId: "1:128983539106:web:ece2375a08d8d50e2ca6fb"
-      };
-
-      const ADMIN_UID = "COLE_AQUI_O_UID_DO_ADMIN";
+      // Injete window.__FIREBASE_SUPPORT_CONFIG__ no ambiente/deploy para não versionar chaves no GitHub
+      const SUPPORT_FIREBASE_CONFIG = window.__FIREBASE_SUPPORT_CONFIG__ || null;
+      const ADMIN_UID = "uakWvIbMoRMieElH0iJEfLWzwsE2";
       const COLECAO_CHAMADOS = "suporte_chamados";
+      const TIPOS_PERMITIDOS = Object.freeze(["Bug", "Sugestão", "Dúvida", "Outro"]);
 
-      const app = initializeApp(SUPPORT_FIREBASE_CONFIG);
-      const auth = getAuth(app);
-      const db = getFirestore(app);
-
-      setPersistence(auth, browserSessionPersistence).catch(() => {});
+      const telaLoginGate = document.getElementById("tela-login-gate");
+      const appConteudoSite = document.getElementById("app-conteudo-site");
+      const formLogin = document.getElementById("form-login");
+      const loginEmail = document.getElementById("login-email");
+      const loginSenha = document.getElementById("login-senha");
+      const btnToggleSenha = document.getElementById("btn-toggle-senha");
+      const btnCriarConta = document.getElementById("btn-criar-conta");
+      const loginFeedback = document.getElementById("login-feedback");
+      const infoUsuarioTopo = document.getElementById("info-usuario-topo");
+      const btnSairSite = document.getElementById("btn-sair-site");
+      const btnAbrirChamadosAdmin = document.getElementById("btn-abrir-chamados-admin");
 
       function validarUrlImagemSuporte(valor) {
+        const limpo = String(valor || "").trim().slice(0, 300);
+        if (!limpo) return "";
         try {
-          const parsed = new URL(String(valor || "").trim());
+          const parsed = new URL(limpo);
           if (parsed.protocol !== "https:") return "";
           return parsed.hostname === "i.pinimg.com" || parsed.hostname.endsWith(".i.pinimg.com")
             ? parsed.href
@@ -324,6 +327,11 @@
         } catch {
           return "";
         }
+      }
+
+      function limparTextoChamado(valor, limite = 1500) {
+        if (typeof valor !== "string") return "";
+        return valor.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim().slice(0, limite);
       }
 
       // Modal LGPD
@@ -352,18 +360,6 @@
         if (e.target === modalLgpd) fecharModalLgpdFn();
       });
 
-      const telaLoginGate = document.getElementById("tela-login-gate");
-      const appConteudoSite = document.getElementById("app-conteudo-site");
-      const formLogin = document.getElementById("form-login");
-      const loginEmail = document.getElementById("login-email");
-      const loginSenha = document.getElementById("login-senha");
-      const btnToggleSenha = document.getElementById("btn-toggle-senha");
-      const btnCriarConta = document.getElementById("btn-criar-conta");
-      const loginFeedback = document.getElementById("login-feedback");
-      const infoUsuarioTopo = document.getElementById("info-usuario-topo");
-      const btnSairSite = document.getElementById("btn-sair-site");
-      const btnAbrirChamadosAdmin = document.getElementById("btn-abrir-chamados-admin");
-
       function resetarEstadoSenha() {
         if (loginSenha) {
           loginSenha.value = "";
@@ -389,13 +385,39 @@
         btnToggleSenha.setAttribute("aria-label", visivel ? "Exibir senha" : "Ocultar senha");
       });
 
+      const configValida = Boolean(
+        SUPPORT_FIREBASE_CONFIG &&
+        typeof SUPPORT_FIREBASE_CONFIG.apiKey === "string" &&
+        SUPPORT_FIREBASE_CONFIG.apiKey.trim().length > 0 &&
+        typeof SUPPORT_FIREBASE_CONFIG.projectId === "string" &&
+        SUPPORT_FIREBASE_CONFIG.projectId.trim().length > 0
+      );
+
+      if (!configValida) {
+        if (loginFeedback) {
+          loginFeedback.textContent = "Configuração do Firebase não fornecida neste ambiente.";
+        }
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && modalLgpd && !modalLgpd.hidden) {
+            fecharModalLgpdFn();
+          }
+        });
+        return;
+      }
+
+      const app = initializeApp(SUPPORT_FIREBASE_CONFIG);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+
+      setPersistence(auth, browserSessionPersistence).catch(() => {});
+
       function ehAdmin(user) {
-        return Boolean(user && ADMIN_UID && ADMIN_UID !== "COLE_AQUI_O_UID_DO_ADMIN" && user.uid === ADMIN_UID);
+        return Boolean(user && user.uid === ADMIN_UID);
       }
 
       formLogin?.addEventListener("submit", async (e) => {
         e.preventDefault();
-        const email = loginEmail?.value.trim() || "";
+        const email = loginEmail?.value.trim().slice(0, 160) || "";
         const senha = loginSenha?.value || "";
         if (!email || !senha) return;
 
@@ -410,7 +432,7 @@
       });
 
       btnCriarConta?.addEventListener("click", async () => {
-        const email = loginEmail?.value.trim() || "";
+        const email = loginEmail?.value.trim().slice(0, 160) || "";
         const senha = loginSenha?.value || "";
         if (!email || senha.length < 6) {
           if (loginFeedback) loginFeedback.textContent = "Informe um e-mail válido e senha com pelo menos 6 caracteres.";
@@ -459,6 +481,7 @@
       const suportePreviewImg = document.getElementById("suporte-preview-img");
       const removerImagemSuporte = document.getElementById("remover-imagem-suporte");
       const suporteFeedback = document.getElementById("suporte-feedback");
+      let enviandoChamado = false;
 
       function limparPreviewImagemUrl() {
         if (suporteImagemUrl) suporteImagemUrl.value = "";
@@ -516,9 +539,21 @@
 
       formSuporte?.addEventListener("submit", async (e) => {
         e.preventDefault();
-        const descricao = suporteDescricao?.value.trim() || "";
-        if (!descricao) return;
+        if (enviandoChamado) return;
 
+        const usuarioAtual = auth.currentUser;
+        if (!usuarioAtual) {
+          if (suporteFeedback) suporteFeedback.textContent = "Faça login para enviar um chamado.";
+          return;
+        }
+
+        const descricao = limparTextoChamado(suporteDescricao?.value || "", 1500);
+        if (!descricao) {
+          if (suporteFeedback) suporteFeedback.textContent = "Preencha a descrição do chamado.";
+          return;
+        }
+
+        const tipoSelecionado = TIPOS_PERMITIDOS.includes(suporteTipo?.value) ? suporteTipo.value : "Bug";
         const urlDigitada = suporteImagemUrl?.value.trim() || "";
         const urlSegura = urlDigitada ? validarUrlImagemSuporte(urlDigitada) : "";
 
@@ -529,17 +564,18 @@
           return;
         }
 
+        enviandoChamado = true;
         try {
           if (suporteFeedback) suporteFeedback.textContent = "Enviando chamado...";
           await addDoc(collection(db, COLECAO_CHAMADOS), {
-            tipo: suporteTipo?.value || "Bug",
+            tipo: tipoSelecionado,
             descricao,
             temImagem: Boolean(urlSegura),
             imagemUrl: urlSegura,
             status: "open",
-            urlPagina: window.location.href,
-            uidUsuario: auth.currentUser?.uid || "visitante",
-            emailUsuario: auth.currentUser?.email || "",
+            urlPagina: String(window.location.href || "").slice(0, 300),
+            uidUsuario: usuarioAtual.uid,
+            emailUsuario: String(usuarioAtual.email || "").slice(0, 160),
             criadoEm: new Date().toISOString()
           });
 
@@ -548,6 +584,8 @@
           if (suporteFeedback) suporteFeedback.textContent = "Chamado enviado com sucesso!";
         } catch (err) {
           if (suporteFeedback) suporteFeedback.textContent = `Erro ao enviar: ${err.message}`;
+        } finally {
+          enviandoChamado = false;
         }
       });
 
@@ -582,12 +620,13 @@
             const meta = document.createElement("p");
             meta.className = "meta-chamado-rosa";
             const dataFmt = d.criadoEm ? new Date(d.criadoEm).toLocaleString("pt-BR") : "";
-            const autor = d.emailUsuario || d.uidUsuario || "visitante";
-            meta.textContent = `[${d.tipo || "Bug"}] · ${d.status === "done" ? "Concluído" : "Aberto"} · ${autor} · ${dataFmt}`;
+            const autor = limparTextoChamado(d.emailUsuario || d.uidUsuario || "visitante", 160);
+            const tipoTexto = limparTextoChamado(d.tipo || "Bug", 30);
+            meta.textContent = `[${tipoTexto}] · ${d.status === "done" ? "Concluído" : "Aberto"} · ${autor} · ${dataFmt}`;
 
             const desc = document.createElement("p");
             desc.className = "desc-chamado-rosa";
-            desc.textContent = d.descricao || "";
+            desc.textContent = limparTextoChamado(d.descricao || "", 1500);
 
             card.append(meta, desc);
 
@@ -609,6 +648,7 @@
             btnStatus.className = "btn-rosa-solido";
             btnStatus.textContent = d.status === "done" ? "Reabrir" : "Concluir";
             btnStatus.addEventListener("click", async () => {
+              if (!ehAdmin(auth.currentUser)) return;
               await updateDoc(doc(db, COLECAO_CHAMADOS, docSnap.id), {
                 status: d.status === "done" ? "open" : "done"
               });
@@ -620,6 +660,7 @@
             btnExcluir.className = "btn-rosa-solido";
             btnExcluir.textContent = "Excluir";
             btnExcluir.addEventListener("click", async () => {
+              if (!ehAdmin(auth.currentUser)) return;
               await deleteDoc(doc(db, COLECAO_CHAMADOS, docSnap.id));
               carregarChamadosAdmin();
             });
