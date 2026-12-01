@@ -3,702 +3,100 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta
-    http-equiv="Content-Security-Policy"
-    content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https:;"
-  />
-  <title>Hamster — Galeria de Hamsters Fofos</title>
+  <title>Hamster Rosa — Galeria de Hamsters Fofos</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  <!-- Tela de Login inicial (aparece antes de entrar no site) -->
-  <section id="tela-login-gate" class="login-gate-rosa" aria-labelledby="titulo-login-gate">
-    <div class="login-gate-card">
-      <h1 id="titulo-login-gate" class="titulo-3d-hamster">
-        <span class="texto-3d" data-text="Hamster">Hamster</span>
-        <span class="hamster-animado" aria-hidden="true">
-          <svg viewBox="0 0 80 80" width="46" height="46" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle class="hamster-orelha-esq" cx="22" cy="22" r="10" fill="#ff85b3" stroke="#880e4f" stroke-width="3" />
-            <circle cx="22" cy="22" r="5" fill="#ffd6e7" />
-            <circle class="hamster-orelha-dir" cx="58" cy="22" r="10" fill="#ff85b3" stroke="#880e4f" stroke-width="3" />
-            <circle cx="58" cy="22" r="5" fill="#ffd6e7" />
-            <ellipse cx="40" cy="44" rx="26" ry="23" fill="#fff0f6" stroke="#880e4f" stroke-width="3.2" />
-            <path d="M33 22.5C36 27 44 27 47 22.5" fill="#ff85b3" />
-            <ellipse class="hamster-bochecha" cx="22" cy="47" rx="7" ry="5.5" fill="#ff85b3" opacity="0.8" />
-            <ellipse class="hamster-bochecha" cx="58" cy="47" rx="7" ry="5.5" fill="#ff85b3" opacity="0.8" />
-            <g class="hamster-olhos">
-              <circle cx="30" cy="39" r="3.4" fill="#3b1226" />
-              <circle cx="31.2" cy="37.8" r="1.1" fill="#ffffff" />
-              <circle cx="50" cy="39" r="3.4" fill="#3b1226" />
-              <circle cx="51.2" cy="37.8" r="1.1" fill="#ffffff" />
-            </g>
-            <ellipse cx="40" cy="44.5" rx="2.8" ry="2" fill="#e91e63" />
-            <path d="M36.5 48.5Q40 52 43.5 48.5" stroke="#880e4f" stroke-width="2.2" stroke-linecap="round" />
-            <ellipse class="hamster-pata-esq" cx="28" cy="60" rx="5.5" ry="4" fill="#ffd6e7" stroke="#880e4f" stroke-width="2.4" />
-            <ellipse class="hamster-pata-dir" cx="52" cy="60" rx="5.5" ry="4" fill="#ffd6e7" stroke="#880e4f" stroke-width="2.4" />
-          </svg>
+  <header class="topo-rosa">
+    <div class="container-topo">
+      <h1>Hamster Rosa</h1>
+      <p class="subtitulo">Cantinho cheio de hamsters fofos em tons de rosa</p>
+      <div class="filtros" role="group" aria-label="Filtrar hamsters">
+        <button type="button" class="filtro-btn ativo" data-filtro="todos">Todos</button>
+        <button type="button" class="filtro-btn" data-filtro="dormindo">Dormindo</button>
+        <button type="button" class="filtro-btn" data-filtro="comendo">Comendo</button>
+        <button type="button" class="filtro-btn" data-filtro="fofura">Pura Fofura</button>
+        <button type="button" class="filtro-btn" data-filtro="pose para foto">Pose para foto</button>
+        <button type="button" id="btn-executar-invasao" class="filtro-btn">Executar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-galeria">
+    <!-- Painel Hacker Rosa dos Gatos (escondido até clicar em Executar) -->
+    <section id="painel-hacker-gatos" class="painel-hacker-rosa" aria-label="Painel hacker rosa dos gatos" hidden>
+      <div class="hacker-barra-topo">
+        <span class="hacker-bolinhas" aria-hidden="true">
+          <i></i><i></i><i></i>
         </span>
-      </h1>
-      <p class="login-gate-sub">Faça login para acessar a galeria de hamsters fofos</p>
-
-      <form id="form-login" class="form-rosa" autocomplete="off">
-        <label for="login-email">E-mail</label>
-        <input type="email" id="login-email" required autocomplete="username" maxlength="160" placeholder="seu@email.com" />
-
-        <label for="login-senha">Senha</label>
-        <div class="campo-senha-wrap">
-          <input type="password" id="login-senha" required autocomplete="current-password" minlength="6" maxlength="128" placeholder="••••••••" />
-          <button
-            type="button"
-            id="btn-toggle-senha"
-            class="btn-hamster-3d-senha"
-            aria-label="Exibir senha"
-            aria-pressed="false"
-            title="Exibir ou ocultar senha"
-          >
-            <span class="hamster-3d-btn-face" aria-hidden="true">
-              <svg viewBox="0 0 64 56" width="34" height="30" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="15" cy="15" r="9" fill="#ff85b3" stroke="#7a0c46" stroke-width="2.8" />
-                <circle cx="15" cy="15" r="4.5" fill="#ffd6e7" />
-                <circle cx="49" cy="15" r="9" fill="#ff85b3" stroke="#7a0c46" stroke-width="2.8" />
-                <circle cx="49" cy="15" r="4.5" fill="#ffd6e7" />
-                <ellipse cx="32" cy="33" rx="22" ry="18" fill="#fff0f6" stroke="#7a0c46" stroke-width="3" />
-                <ellipse cx="17" cy="35" rx="5.5" ry="4.2" fill="#ff7eb3" opacity="0.85" />
-                <ellipse cx="47" cy="35" rx="5.5" ry="4.2" fill="#ff7eb3" opacity="0.85" />
-                <g class="hamster-btn-olhos">
-                  <circle cx="24" cy="29" r="3" fill="#3b1226" />
-                  <circle cx="25" cy="28" r="1" fill="#ffffff" />
-                  <circle cx="40" cy="29" r="3" fill="#3b1226" />
-                  <circle cx="41" cy="28" r="1" fill="#ffffff" />
-                </g>
-                <ellipse cx="32" cy="33.5" rx="2.5" ry="1.8" fill="#e91e63" />
-                <path d="M29 37Q32 39.8 35 37" stroke="#7a0c46" stroke-width="2" stroke-linecap="round" />
-              </svg>
-            </span>
-            <span class="hamster-3d-btn-texto">Mostrar</span>
-          </button>
+        <span class="hacker-titulo-janela">meow_shell@hamster-rosa:~# interceptar_site.sh</span>
+        <span id="status-hacker-invasao" class="hacker-status">INVASÃO ATIVA</span>
+      </div>
+      <div class="hacker-corpo">
+        <p class="hacker-linha-comando">&gt; injetando_patinhas --alvo="galeria-hamsters" --modo="fofura-maxima"</p>
+        <p id="mensagem-hacker-gatos" class="hacker-alerta-principal"></p>
+        <div class="hacker-logs" aria-label="Logs da invasão">
+          <span>[OK] Firewall de bigodes ativado</span>
+          <span>[OK] Petiscos de hamster redirecionados</span>
+          <span id="log-estado-invasao">[100%] Domínio felino concluído</span>
         </div>
-
-        <p class="lgpd-micro-aviso">
-          Ao entrar ou criar conta, seu e-mail é usado apenas para autenticação conforme a
-          <button type="button" id="btn-abrir-lgpd-login" class="link-lgpd-inline">LGPD</button>.
-        </p>
-
-        <p id="login-feedback" class="feedback-rosa" role="status" aria-live="polite"></p>
-
-        <div class="acoes-login-gate">
-          <button type="submit" class="btn-rosa-solido">Entrar</button>
-          <button type="button" id="btn-criar-conta" class="btn-rosa-contorno">Criar conta</button>
-        </div>
-      </form>
-    </div>
-  </section>
-
-  <!-- Conteúdo principal do site (liberado após login) -->
-  <div id="app-conteudo-site" class="app-conteudo-site" hidden>
-    <header class="topo-rosa">
-      <div class="container-topo">
-        <h1>Hamster Rosa</h1>
-        <p class="subtitulo">Cantinho cheio de hamsters fofos em tons de rosa</p>
-        <p id="info-usuario-topo" class="subtitulo-usuario"></p>
-        <div class="filtros" role="group" aria-label="Filtrar hamsters">
-          <button type="button" class="filtro-btn ativo" data-filtro="todos">Todos</button>
-          <button type="button" class="filtro-btn" data-filtro="dormindo">Dormindo</button>
-          <button type="button" class="filtro-btn" data-filtro="comendo">Comendo</button>
-          <button type="button" class="filtro-btn" data-filtro="fofura">Pura Fofura</button>
-          <button type="button" class="filtro-btn" data-filtro="pose para foto">Pose para foto</button>
-          <button type="button" id="btn-executar-invasao" class="filtro-btn">Executar</button>
-          <button type="button" id="btn-abrir-suporte" class="filtro-btn">Suporte</button>
-          <button type="button" id="btn-abrir-chamados-admin" class="filtro-btn" hidden>Chamados (Admin)</button>
-          <button type="button" id="btn-sair-site" class="filtro-btn">Sair</button>
+        <div class="hacker-acoes">
+          <button type="button" id="btn-repetir-hacker" class="btn-hacker-rosa">Reexecutar invasão</button>
+          <button type="button" id="btn-restaurar-hamsters" class="btn-hacker-secundario">Restaurar hamsters</button>
+          <button type="button" id="btn-minimizar-hacker" class="btn-hacker-secundario">Ocultar painel</button>
         </div>
       </div>
-    </header>
+    </section>
 
-    <main class="container-galeria">
-      <!-- Painel Hacker Rosa dos Gatos (escondido até clicar em Executar) -->
-      <section id="painel-hacker-gatos" class="painel-hacker-rosa" aria-label="Painel hacker rosa dos gatos" hidden>
-        <div class="hacker-barra-topo">
-          <span class="hacker-bolinhas" aria-hidden="true">
-            <i></i><i></i><i></i>
-          </span>
-          <span class="hacker-titulo-janela">meow_shell@hamster-rosa:~# interceptar_site.sh</span>
-          <span id="status-hacker-invasao" class="hacker-status">INVASÃO ATIVA</span>
-        </div>
-        <div class="hacker-corpo">
-          <p class="hacker-linha-comando">&gt; injetando_patinhas --alvo="galeria-hamsters" --modo="fofura-maxima"</p>
-          <p id="mensagem-hacker-gatos" class="hacker-alerta-principal"></p>
-          <div class="hacker-logs" aria-label="Logs da invasão">
-            <span>[OK] Firewall de bigodes ativado</span>
-            <span>[OK] Petiscos de hamster redirecionados</span>
-            <span id="log-estado-invasao">[100%] Domínio felino concluído</span>
-          </div>
-          <div class="hacker-acoes">
-            <button type="button" id="btn-repetir-hacker" class="btn-hacker-rosa">Reexecutar invasão</button>
-            <button type="button" id="btn-restaurar-hamsters" class="btn-hacker-secundario">Restaurar hamsters</button>
-            <button type="button" id="btn-minimizar-hacker" class="btn-hacker-secundario">Ocultar painel</button>
-          </div>
-        </div>
-      </section>
+    <section id="top-5-fofos" class="secao-top5" aria-label="Top 5 imagens mais fofas">
+      <h2 id="titulo-top5" class="titulo-top5">Top 5 Mais Fofos</h2>
+      <div id="grid-top-5" class="grid-top-5" aria-live="polite"></div>
+    </section>
 
-      <section id="top-5-fofos" class="secao-top5" aria-label="Top 5 imagens mais fofas">
-        <h2 id="titulo-top5" class="titulo-top5">Top 5 Mais Fofos</h2>
-        <div id="grid-top-5" class="grid-top-5" aria-live="polite"></div>
-      </section>
+    <section id="galeria-hamsters" class="grid-hamsters" aria-live="polite"></section>
 
-      <section id="galeria-hamsters" class="grid-hamsters" aria-live="polite"></section>
-
-      <section id="secao-curiosidades" class="secao-curiosidades" aria-label="Curiosidades sobre os hamsters">
-        <div class="cabecalho-curiosidades">
-          <h2>Curiosidades sobre os Hamsters</h2>
-          <p>Tudo o que você precisa saber sobre esses pequenos fofinhos</p>
-        </div>
-        <div id="grid-curiosidades" class="grid-curiosidades"></div>
-      </section>
-
-      <section class="aviso-ambiente-inferior" aria-label="Aviso do ambiente">
-        <div class="aviso-ambiente-card">
-          <img
-            id="img-proibido-gatos"
-            src="https://i.pinimg.com/736x/36/2c/36/362c3629a3d6a6a9842d4076b9e89206.jpg"
-            alt="proibida a entrada de Gatos nesse ambiente"
-            loading="lazy"
-          />
-          <p class="aviso-ambiente-texto">proibida a entrada de Gatos nesse ambiente</p>
-        </div>
-      </section>
-    </main>
-
-    <!-- Modal para ampliar a imagem ao tocar -->
-    <div id="modal-imagem" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Visualização da imagem">
-      <div class="modal-card">
-        <button type="button" id="fechar-modal" class="btn-fechar-modal" aria-label="Fechar visualização">&times;</button>
-        <img id="modal-img" src="" alt="" />
-        <p id="modal-legenda" class="modal-legenda"></p>
+    <section id="secao-curiosidades" class="secao-curiosidades" aria-label="Curiosidades sobre os hamsters">
+      <div class="cabecalho-curiosidades">
+        <h2>Curiosidades sobre os Hamsters</h2>
+        <p>Tudo o que você precisa saber sobre esses pequenos fofinhos</p>
       </div>
-    </div>
+      <div id="grid-curiosidades" class="grid-curiosidades"></div>
+    </section>
 
-    <!-- Modal de Suporte e Relato de Bug -->
-    <div id="modal-suporte" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="titulo-modal-suporte">
-      <div class="modal-card modal-card-form">
-        <button type="button" id="fechar-modal-suporte" class="btn-fechar-modal" aria-label="Fechar suporte">&times;</button>
-        <h2 id="titulo-modal-suporte" class="titulo-modal-form">Falar com o Suporte</h2>
-        <form id="form-suporte" class="form-rosa">
-          <label for="suporte-tipo">Tipo</label>
-          <select id="suporte-tipo" name="tipo">
-            <option value="Bug">Relatar bug</option>
-            <option value="Sugestão">Sugestão / Nova imagem</option>
-            <option value="Dúvida">Dúvida</option>
-            <option value="Outro">Outro</option>
-          </select>
-
-          <label for="suporte-descricao">Descrição (não inclua dados sensíveis ou pessoais desnecessários)</label>
-          <textarea id="suporte-descricao" name="descricao" rows="4" required maxlength="1500" placeholder="Descreva o bug, sugestão ou detalhe da imagem..."></textarea>
-
-          <label for="suporte-imagem-url">URL da imagem (opcional — link https://i.pinimg.com/...)</label>
-          <input
-            type="url"
-            id="suporte-imagem-url"
-            name="imagemUrl"
-            maxlength="300"
-            placeholder="https://i.pinimg.com/736x/..."
-          />
-
-          <div id="suporte-preview-box" class="preview-suporte-box" hidden>
-            <img id="suporte-preview-img" alt="Prévia da imagem anexada" />
-            <div class="preview-suporte-info">
-              <span id="suporte-preview-nome">Imagem válida (i.pinimg.com)</span>
-              <button type="button" id="remover-imagem-suporte" class="btn-rosa-solido">Limpar URL</button>
-            </div>
-          </div>
-
-          <p class="lgpd-micro-aviso">
-            Seu relato fica registrado para atendimento e melhoria do site conforme a
-            <button type="button" id="btn-abrir-lgpd-suporte" class="link-lgpd-inline">LGPD</button>.
-          </p>
-
-          <p id="suporte-feedback" class="feedback-rosa" role="status" aria-live="polite"></p>
-          <button type="submit" class="btn-rosa-solido">Enviar chamado</button>
-        </form>
+    <section class="aviso-ambiente-inferior" aria-label="Aviso do ambiente">
+      <div class="aviso-ambiente-card">
+        <img
+          id="img-proibido-gatos"
+          src="https://i.pinimg.com/736x/36/2c/36/362c3629a3d6a6a9842d4076b9e89206.jpg"
+          alt="proibida a entrada de Gatos nesse ambiente"
+          loading="lazy"
+        />
+        <p class="aviso-ambiente-texto">proibida a entrada de Gatos nesse ambiente</p>
       </div>
-    </div>
+    </section>
+  </main>
 
-    <!-- Modal de Chamados do Suporte (somente Administrador) -->
-    <div id="modal-chamados-admin" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="titulo-modal-chamados">
-      <div class="modal-card modal-card-form">
-        <button type="button" id="fechar-modal-chamados" class="btn-fechar-modal" aria-label="Fechar chamados">&times;</button>
-        <h2 id="titulo-modal-chamados" class="titulo-modal-form">Chamados do Suporte (Admin)</h2>
-
-        <div class="acoes-sessao-rosa">
-          <button type="button" id="btn-atualizar-chamados" class="btn-rosa-solido">Atualizar lista</button>
-        </div>
-
-        <p id="admin-chamados-feedback" class="feedback-rosa" role="status" aria-live="polite"></p>
-        <div id="lista-chamados-admin" class="lista-chamados-rosa"></div>
-      </div>
-    </div>
-
-    <!-- Aviso de privacidade / cookies (LGPD) -->
-    <aside id="lgpd-aviso" class="lgpd-aviso" hidden role="region" aria-label="Aviso de privacidade">
-      <p>
-        Este site utiliza armazenamento local para preferências básicas e autenticação conforme a LGPD (Lei nº 13.709/2018).
-        <button type="button" id="btn-abrir-lgpd-banner" class="link-lgpd-inline link-lgpd-claro">Saiba mais</button>
-      </p>
-      <button type="button" id="aceitar-lgpd" class="btn-rosa-solido">Entendi</button>
-    </aside>
-
-    <footer class="rodape-rosa">
-      <p>Hamster Rosa — Criado e desenvolvido por Lucas Ramalho Gavasso Trizote.</p>
-      <p class="rodape-lgpd">
-        <button type="button" id="btn-abrir-lgpd-rodape" class="link-lgpd-inline">Aviso de Privacidade e LGPD</button>
-      </p>
-    </footer>
-  </div>
-
-  <!-- Modal informativo da LGPD -->
-  <div id="modal-lgpd" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="titulo-modal-lgpd">
-    <div class="modal-card modal-card-form">
-      <button type="button" id="fechar-modal-lgpd" class="btn-fechar-modal" aria-label="Fechar aviso LGPD">&times;</button>
-      <h2 id="titulo-modal-lgpd" class="titulo-modal-form">Privacidade e Proteção de Dados (LGPD)</h2>
-      <div class="texto-lgpd-modal">
-        <p><strong>1. Dados coletados:</strong> e-mail e identificador de conta para login, além de tipo, descrição, URL de imagem opcional e dados básicos de sessão ao enviar um chamado no suporte.</p>
-        <p><strong>2. Finalidade e base legal:</strong> autenticar o acesso à galeria, manter preferências locais do navegador e atender solicitações de suporte ou melhorias enviadas voluntariamente.</p>
-        <p><strong>3. Minimização:</strong> evite inserir dados pessoais sensíveis (como documentos, dados de saúde, biometria ou informações financeiras) nos campos de descrição.</p>
-        <p><strong>4. Armazenamento e direitos do titular:</strong> os registros de suporte ficam armazenados no serviço de banco de dados configurado e o aviso de cookies fica salvo localmente no seu navegador. Você pode solicitar correção ou exclusão dos seus chamados pelo suporte ou encerrar sua sessão a qualquer momento.</p>
-      </div>
-      <div class="acoes-sessao-rosa">
-        <button type="button" id="fechar-modal-lgpd-btn" class="btn-rosa-solido">Fechar</button>
-      </div>
+  <!-- Modal para ampliar a imagem ao tocar -->
+  <div id="modal-imagem" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Visualização da imagem">
+    <div class="modal-card">
+      <button type="button" id="fechar-modal" class="btn-fechar-modal" aria-label="Fechar visualização">&times;</button>
+      <img id="modal-img" src="" alt="" />
+      <p id="modal-legenda" class="modal-legenda"></p>
     </div>
   </div>
+
+  <!-- Aviso de privacidade / cookies (LGPD) -->
+  <aside id="lgpd-aviso" class="lgpd-aviso" hidden role="region" aria-label="Aviso de privacidade">
+    <p>
+      Este site utiliza armazenamento local apenas para lembrar suas preferências básicas na galeria, conforme a LGPD (Lei nº 13.709/2018).
+    </p>
+    <button type="button" id="aceitar-lgpd" class="btn-rosa-solido">Entendi</button>
+  </aside>
+
+  <footer class="rodape-rosa">
+    <p>Hamster Rosa — Criado e desenvolvido por Lucas Ramalho Gavasso Trizote.</p>
+  </footer>
 
   <script src="./script.js"></script>
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-    import {
-      getAuth,
-      setPersistence,
-      browserSessionPersistence,
-      signInWithEmailAndPassword,
-      createUserWithEmailAndPassword,
-      signOut,
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-    import {
-      getFirestore,
-      collection,
-      addDoc,
-      getDocs,
-      updateDoc,
-      deleteDoc,
-      doc,
-      query,
-      orderBy
-    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-    (() => {
-      // Injete window.__FIREBASE_SUPPORT_CONFIG__ no ambiente/deploy para não versionar chaves no GitHub
-      const SUPPORT_FIREBASE_CONFIG = window.__FIREBASE_SUPPORT_CONFIG__ || null;
-      const ADMIN_UID = "uakWvIbMoRMieElH0iJEfLWzwsE2";
-      const COLECAO_CHAMADOS = "suporte_chamados";
-      const TIPOS_PERMITIDOS = Object.freeze(["Bug", "Sugestão", "Dúvida", "Outro"]);
-
-      const telaLoginGate = document.getElementById("tela-login-gate");
-      const appConteudoSite = document.getElementById("app-conteudo-site");
-      const formLogin = document.getElementById("form-login");
-      const loginEmail = document.getElementById("login-email");
-      const loginSenha = document.getElementById("login-senha");
-      const btnToggleSenha = document.getElementById("btn-toggle-senha");
-      const btnCriarConta = document.getElementById("btn-criar-conta");
-      const loginFeedback = document.getElementById("login-feedback");
-      const infoUsuarioTopo = document.getElementById("info-usuario-topo");
-      const btnSairSite = document.getElementById("btn-sair-site");
-      const btnAbrirChamadosAdmin = document.getElementById("btn-abrir-chamados-admin");
-
-      function validarUrlImagemSuporte(valor) {
-        const limpo = String(valor || "").trim().slice(0, 300);
-        if (!limpo) return "";
-        try {
-          const parsed = new URL(limpo);
-          if (parsed.protocol !== "https:") return "";
-          return parsed.hostname === "i.pinimg.com" || parsed.hostname.endsWith(".i.pinimg.com")
-            ? parsed.href
-            : "";
-        } catch {
-          return "";
-        }
-      }
-
-      function limparTextoChamado(valor, limite = 1500) {
-        if (typeof valor !== "string") return "";
-        return valor.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim().slice(0, limite);
-      }
-
-      // Modal LGPD
-      const modalLgpd = document.getElementById("modal-lgpd");
-      const fecharModalLgpd = document.getElementById("fechar-modal-lgpd");
-      const fecharModalLgpdBtn = document.getElementById("fechar-modal-lgpd-btn");
-      const botoesAbrirLgpd = [
-        document.getElementById("btn-abrir-lgpd-login"),
-        document.getElementById("btn-abrir-lgpd-suporte"),
-        document.getElementById("btn-abrir-lgpd-banner"),
-        document.getElementById("btn-abrir-lgpd-rodape")
-      ];
-
-      function abrirModalLgpd() {
-        if (modalLgpd) modalLgpd.hidden = false;
-      }
-
-      function fecharModalLgpdFn() {
-        if (modalLgpd) modalLgpd.hidden = true;
-      }
-
-      botoesAbrirLgpd.forEach((btn) => btn?.addEventListener("click", abrirModalLgpd));
-      fecharModalLgpd?.addEventListener("click", fecharModalLgpdFn);
-      fecharModalLgpdBtn?.addEventListener("click", fecharModalLgpdFn);
-      modalLgpd?.addEventListener("click", (e) => {
-        if (e.target === modalLgpd) fecharModalLgpdFn();
-      });
-
-      function resetarEstadoSenha() {
-        if (loginSenha) {
-          loginSenha.value = "";
-          loginSenha.type = "password";
-        }
-        if (btnToggleSenha) {
-          const textoEl = btnToggleSenha.querySelector(".hamster-3d-btn-texto");
-          if (textoEl) textoEl.textContent = "Mostrar";
-          btnToggleSenha.classList.remove("senha-visivel");
-          btnToggleSenha.setAttribute("aria-pressed", "false");
-          btnToggleSenha.setAttribute("aria-label", "Exibir senha");
-        }
-      }
-
-      btnToggleSenha?.addEventListener("click", () => {
-        if (!loginSenha) return;
-        const visivel = loginSenha.type === "text";
-        loginSenha.type = visivel ? "password" : "text";
-        const textoEl = btnToggleSenha.querySelector(".hamster-3d-btn-texto");
-        if (textoEl) textoEl.textContent = visivel ? "Mostrar" : "Ocultar";
-        btnToggleSenha.classList.toggle("senha-visivel", !visivel);
-        btnToggleSenha.setAttribute("aria-pressed", String(!visivel));
-        btnToggleSenha.setAttribute("aria-label", visivel ? "Exibir senha" : "Ocultar senha");
-      });
-
-      const configValida = Boolean(
-        SUPPORT_FIREBASE_CONFIG &&
-        typeof SUPPORT_FIREBASE_CONFIG.apiKey === "string" &&
-        SUPPORT_FIREBASE_CONFIG.apiKey.trim().length > 0 &&
-        typeof SUPPORT_FIREBASE_CONFIG.projectId === "string" &&
-        SUPPORT_FIREBASE_CONFIG.projectId.trim().length > 0
-      );
-
-      if (!configValida) {
-        if (loginFeedback) {
-          loginFeedback.textContent = "Configuração do Firebase não fornecida neste ambiente.";
-        }
-        document.addEventListener("keydown", (e) => {
-          if (e.key === "Escape" && modalLgpd && !modalLgpd.hidden) {
-            fecharModalLgpdFn();
-          }
-        });
-        return;
-      }
-
-      const app = initializeApp(SUPPORT_FIREBASE_CONFIG);
-      const auth = getAuth(app);
-      const db = getFirestore(app);
-
-      setPersistence(auth, browserSessionPersistence).catch(() => {});
-
-      function ehAdmin(user) {
-        return Boolean(user && user.uid === ADMIN_UID);
-      }
-
-      formLogin?.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const email = loginEmail?.value.trim().slice(0, 160) || "";
-        const senha = loginSenha?.value || "";
-        if (!email || !senha) return;
-
-        try {
-          if (loginFeedback) loginFeedback.textContent = "Entrando...";
-          await signInWithEmailAndPassword(auth, email, senha);
-          if (loginFeedback) loginFeedback.textContent = "";
-          resetarEstadoSenha();
-        } catch (err) {
-          if (loginFeedback) loginFeedback.textContent = `Não foi possível entrar: ${err.message}`;
-        }
-      });
-
-      btnCriarConta?.addEventListener("click", async () => {
-        const email = loginEmail?.value.trim().slice(0, 160) || "";
-        const senha = loginSenha?.value || "";
-        if (!email || senha.length < 6) {
-          if (loginFeedback) loginFeedback.textContent = "Informe um e-mail válido e senha com pelo menos 6 caracteres.";
-          return;
-        }
-
-        try {
-          if (loginFeedback) loginFeedback.textContent = "Criando conta...";
-          await createUserWithEmailAndPassword(auth, email, senha);
-          if (loginFeedback) loginFeedback.textContent = "";
-          resetarEstadoSenha();
-        } catch (err) {
-          if (loginFeedback) loginFeedback.textContent = `Não foi possível criar conta: ${err.message}`;
-        }
-      });
-
-      btnSairSite?.addEventListener("click", async () => {
-        await signOut(auth);
-      });
-
-      onAuthStateChanged(auth, (user) => {
-        const logado = Boolean(user);
-        const admin = ehAdmin(user);
-
-        if (telaLoginGate) telaLoginGate.hidden = logado;
-        if (appConteudoSite) appConteudoSite.hidden = !logado;
-        if (btnAbrirChamadosAdmin) btnAbrirChamadosAdmin.hidden = !admin;
-
-        if (infoUsuarioTopo) {
-          infoUsuarioTopo.textContent = logado
-            ? admin
-              ? `Administrador: ${user.email || user.uid}`
-              : `Usuário: ${user.email || user.uid}`
-            : "";
-        }
-      });
-
-      const btnAbrirSuporte = document.getElementById("btn-abrir-suporte");
-      const modalSuporte = document.getElementById("modal-suporte");
-      const fecharModalSuporte = document.getElementById("fechar-modal-suporte");
-      const formSuporte = document.getElementById("form-suporte");
-      const suporteTipo = document.getElementById("suporte-tipo");
-      const suporteDescricao = document.getElementById("suporte-descricao");
-      const suporteImagemUrl = document.getElementById("suporte-imagem-url");
-      const suportePreviewBox = document.getElementById("suporte-preview-box");
-      const suportePreviewImg = document.getElementById("suporte-preview-img");
-      const removerImagemSuporte = document.getElementById("remover-imagem-suporte");
-      const suporteFeedback = document.getElementById("suporte-feedback");
-      let enviandoChamado = false;
-
-      function limparPreviewImagemUrl() {
-        if (suporteImagemUrl) suporteImagemUrl.value = "";
-        if (suportePreviewImg) suportePreviewImg.removeAttribute("src");
-        if (suportePreviewBox) suportePreviewBox.hidden = true;
-      }
-
-      suporteImagemUrl?.addEventListener("input", () => {
-        const bruto = suporteImagemUrl.value.trim();
-        if (!bruto) {
-          if (suportePreviewImg) suportePreviewImg.removeAttribute("src");
-          if (suportePreviewBox) suportePreviewBox.hidden = true;
-          if (suporteFeedback) suporteFeedback.textContent = "";
-          return;
-        }
-
-        const urlSegura = validarUrlImagemSuporte(bruto);
-        if (!urlSegura) {
-          if (suportePreviewImg) suportePreviewImg.removeAttribute("src");
-          if (suportePreviewBox) suportePreviewBox.hidden = true;
-          if (suporteFeedback) {
-            suporteFeedback.textContent = "Use uma URL HTTPS válida de i.pinimg.com (mesmo padrão da galeria).";
-          }
-          return;
-        }
-
-        if (suportePreviewImg) suportePreviewImg.src = urlSegura;
-        if (suportePreviewBox) suportePreviewBox.hidden = false;
-        if (suporteFeedback) suporteFeedback.textContent = "";
-      });
-
-      suportePreviewImg?.addEventListener("error", () => {
-        if (suportePreviewBox) suportePreviewBox.hidden = true;
-        if (suporteFeedback) suporteFeedback.textContent = "Não foi possível carregar a prévia dessa URL.";
-      });
-
-      removerImagemSuporte?.addEventListener("click", () => {
-        limparPreviewImagemUrl();
-        if (suporteFeedback) suporteFeedback.textContent = "";
-      });
-
-      btnAbrirSuporte?.addEventListener("click", () => {
-        if (suporteFeedback) suporteFeedback.textContent = "";
-        if (modalSuporte) modalSuporte.hidden = false;
-        suporteDescricao?.focus();
-      });
-
-      fecharModalSuporte?.addEventListener("click", () => {
-        if (modalSuporte) modalSuporte.hidden = true;
-      });
-
-      modalSuporte?.addEventListener("click", (e) => {
-        if (e.target === modalSuporte) modalSuporte.hidden = true;
-      });
-
-      formSuporte?.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        if (enviandoChamado) return;
-
-        const usuarioAtual = auth.currentUser;
-        if (!usuarioAtual) {
-          if (suporteFeedback) suporteFeedback.textContent = "Faça login para enviar um chamado.";
-          return;
-        }
-
-        const descricao = limparTextoChamado(suporteDescricao?.value || "", 1500);
-        if (!descricao) {
-          if (suporteFeedback) suporteFeedback.textContent = "Preencha a descrição do chamado.";
-          return;
-        }
-
-        const tipoSelecionado = TIPOS_PERMITIDOS.includes(suporteTipo?.value) ? suporteTipo.value : "Bug";
-        const urlDigitada = suporteImagemUrl?.value.trim() || "";
-        const urlSegura = urlDigitada ? validarUrlImagemSuporte(urlDigitada) : "";
-
-        if (urlDigitada && !urlSegura) {
-          if (suporteFeedback) {
-            suporteFeedback.textContent = "URL de imagem inválida. Use https://i.pinimg.com/... ou deixe em branco.";
-          }
-          return;
-        }
-
-        enviandoChamado = true;
-        try {
-          if (suporteFeedback) suporteFeedback.textContent = "Enviando chamado...";
-          await addDoc(collection(db, COLECAO_CHAMADOS), {
-            tipo: tipoSelecionado,
-            descricao,
-            temImagem: Boolean(urlSegura),
-            imagemUrl: urlSegura,
-            status: "open",
-            urlPagina: String(window.location.href || "").slice(0, 300),
-            uidUsuario: usuarioAtual.uid,
-            emailUsuario: String(usuarioAtual.email || "").slice(0, 160),
-            criadoEm: new Date().toISOString()
-          });
-
-          formSuporte.reset();
-          limparPreviewImagemUrl();
-          if (suporteFeedback) suporteFeedback.textContent = "Chamado enviado com sucesso!";
-        } catch (err) {
-          if (suporteFeedback) suporteFeedback.textContent = `Erro ao enviar: ${err.message}`;
-        } finally {
-          enviandoChamado = false;
-        }
-      });
-
-      const modalChamadosAdmin = document.getElementById("modal-chamados-admin");
-      const fecharModalChamados = document.getElementById("fechar-modal-chamados");
-      const btnAtualizarChamados = document.getElementById("btn-atualizar-chamados");
-      const listaChamadosAdmin = document.getElementById("lista-chamados-admin");
-      const adminChamadosFeedback = document.getElementById("admin-chamados-feedback");
-
-      async function carregarChamadosAdmin() {
-        if (!listaChamadosAdmin || !ehAdmin(auth.currentUser)) return;
-        listaChamadosAdmin.textContent = "Carregando chamados...";
-        if (adminChamadosFeedback) adminChamadosFeedback.textContent = "";
-
-        try {
-          const q = query(collection(db, COLECAO_CHAMADOS), orderBy("criadoEm", "desc"));
-          const snap = await getDocs(q);
-          listaChamadosAdmin.textContent = "";
-
-          if (snap.empty) {
-            const p = document.createElement("p");
-            p.textContent = "Nenhum chamado registrado.";
-            listaChamadosAdmin.appendChild(p);
-            return;
-          }
-
-          snap.forEach((docSnap) => {
-            const d = docSnap.data();
-            const card = document.createElement("div");
-            card.className = "item-chamado-rosa";
-
-            const meta = document.createElement("p");
-            meta.className = "meta-chamado-rosa";
-            const dataFmt = d.criadoEm ? new Date(d.criadoEm).toLocaleString("pt-BR") : "";
-            const autor = limparTextoChamado(d.emailUsuario || d.uidUsuario || "visitante", 160);
-            const tipoTexto = limparTextoChamado(d.tipo || "Bug", 30);
-            meta.textContent = `[${tipoTexto}] · ${d.status === "done" ? "Concluído" : "Aberto"} · ${autor} · ${dataFmt}`;
-
-            const desc = document.createElement("p");
-            desc.className = "desc-chamado-rosa";
-            desc.textContent = limparTextoChamado(d.descricao || "", 1500);
-
-            card.append(meta, desc);
-
-            const urlImagemSalva = validarUrlImagemSuporte(d.imagemUrl || "");
-            if (urlImagemSalva) {
-              const img = document.createElement("img");
-              img.className = "img-chamado-rosa";
-              img.src = urlImagemSalva;
-              img.alt = "Imagem anexada no chamado";
-              img.loading = "lazy";
-              card.appendChild(img);
-            }
-
-            const acoes = document.createElement("div");
-            acoes.className = "acoes-sessao-rosa";
-
-            const btnStatus = document.createElement("button");
-            btnStatus.type = "button";
-            btnStatus.className = "btn-rosa-solido";
-            btnStatus.textContent = d.status === "done" ? "Reabrir" : "Concluir";
-            btnStatus.addEventListener("click", async () => {
-              if (!ehAdmin(auth.currentUser)) return;
-              await updateDoc(doc(db, COLECAO_CHAMADOS, docSnap.id), {
-                status: d.status === "done" ? "open" : "done"
-              });
-              carregarChamadosAdmin();
-            });
-
-            const btnExcluir = document.createElement("button");
-            btnExcluir.type = "button";
-            btnExcluir.className = "btn-rosa-solido";
-            btnExcluir.textContent = "Excluir";
-            btnExcluir.addEventListener("click", async () => {
-              if (!ehAdmin(auth.currentUser)) return;
-              await deleteDoc(doc(db, COLECAO_CHAMADOS, docSnap.id));
-              carregarChamadosAdmin();
-            });
-
-            acoes.append(btnStatus, btnExcluir);
-            card.appendChild(acoes);
-            listaChamadosAdmin.appendChild(card);
-          });
-        } catch (err) {
-          listaChamadosAdmin.textContent = "";
-          if (adminChamadosFeedback) adminChamadosFeedback.textContent = `Erro ao carregar chamados: ${err.message}`;
-        }
-      }
-
-      btnAbrirChamadosAdmin?.addEventListener("click", () => {
-        if (!ehAdmin(auth.currentUser)) return;
-        if (modalChamadosAdmin) modalChamadosAdmin.hidden = false;
-        carregarChamadosAdmin();
-      });
-
-      fecharModalChamados?.addEventListener("click", () => {
-        if (modalChamadosAdmin) modalChamadosAdmin.hidden = true;
-      });
-
-      modalChamadosAdmin?.addEventListener("click", (e) => {
-        if (e.target === modalChamadosAdmin) modalChamadosAdmin.hidden = true;
-      });
-
-      btnAtualizarChamados?.addEventListener("click", carregarChamadosAdmin);
-
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
-          if (modalSuporte && !modalSuporte.hidden) modalSuporte.hidden = true;
-          if (modalChamadosAdmin && !modalChamadosAdmin.hidden) modalChamadosAdmin.hidden = true;
-          if (modalLgpd && !modalLgpd.hidden) fecharModalLgpdFn();
-        }
-      });
-    })();
-  </script>
 </body>
 </html>
