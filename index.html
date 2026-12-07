@@ -2,161 +2,85 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Operação Bochecha — Galeria de Hamsters Fofos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PinkPaws 3D — Galeria &amp; Restaurante dos Hamsters</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-<header class="topo-rosa">
-  <div class="topo-acoes-superiores">
-    <button
-      type="button"
-      id="btn-modo-soneca"
-      class="btn-topo-acao"
-      aria-pressed="false"
-    >
-      <span id="icone-modo-soneca" aria-hidden="true">🌙</span>
-      <span id="texto-modo-soneca">Modo Soneca</span>
-      <span id="badge-soneca" class="badge-soneca" hidden>ON</span>
-    </button>
+  <header class="topo-rosa">
+    <div class="container-topo">
+      <div class="topo-acoes-superiores">
+        <button type="button" id="btn-modo-soneca" class="btn-topo-acao" aria-pressed="false">
+          <span id="icone-modo-soneca" aria-hidden="true">🌙</span>
+          <span id="texto-modo-soneca">Modo Soneca</span>
+          <span id="badge-soneca" class="badge-soneca" hidden>Zzz...</span>
+        </button>
 
-    <button
-      type="button"
-      id="btn-abrir-quiz"
-      class="btn-topo-acao btn-quiz-destaque"
-    >
-      <span aria-hidden="true">🎀</span>
-      <span>Quiz: Qual hamster você é?</span>
-    </button>
-  </div>
+        <button type="button" id="btn-abrir-quiz" class="btn-topo-acao btn-quiz-destaque">
+          <span aria-hidden="true">🎀</span>
+          <span>Quiz: Qual hamster você é?</span>
+        </button>
+      </div>
 
-  <div class="brand-3d-container">
-    <div class="logo-hamster-3d-badge" aria-hidden="true">
-      <svg class="hamster-3d-svg" viewBox="0 0 120 120" width="84" height="84" role="img">
-        <defs>
-          <radialGradient id="pelagem3d" cx="38%" cy="30%" r="70%">
-            <stop offset="0%" stop-color="#fff0f6" />
-            <stop offset="55%" stop-color="#ffc2dc" />
-            <stop offset="100%" stop-color="#e56b9f" />
-          </radialGradient>
-          <radialGradient id="bochecha3d" cx="40%" cy="35%" r="65%">
-            <stop offset="0%" stop-color="#ff85b8" />
-            <stop offset="100%" stop-color="#d81b60" />
-          </radialGradient>
-          <linearGradient id="anel3d" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
-            <stop offset="100%" stop-color="#ff80ab" stop-opacity="0.45" />
-          </linearGradient>
-        </defs>
+      <div class="brand-3d-container">
+        <div class="logo-hamster-3d-badge" aria-hidden="true">
+          <svg class="hamster-3d-svg" viewBox="0 0 120 120" width="84" height="84">
+            <defs>
+              <radialGradient id="pelagem3d" cx="38%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#fff0f6" />
+                <stop offset="55%" stop-color="#ffc2dc" />
+                <stop offset="100%" stop-color="#e56b9f" />
+              </radialGradient>
+              <radialGradient id="bochecha3d" cx="40%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#ff85b8" />
+                <stop offset="100%" stop-color="#d81b60" />
+              </radialGradient>
+              <linearGradient id="anel3d" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#ff80ab" stop-opacity="0.45" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="60" cy="105" rx="34" ry="8" fill="rgba(105, 8, 56, 0.28)" />
+            <circle cx="60" cy="60" r="50" fill="rgba(255, 255, 255, 0.16)" stroke="url(#anel3d)" stroke-width="3" />
+            <circle cx="34" cy="34" r="15" fill="url(#pelagem3d)" stroke="#880e4f" stroke-width="2.5" />
+            <circle cx="34" cy="35" r="8" fill="#ff7eb3" />
+            <circle cx="86" cy="34" r="15" fill="url(#pelagem3d)" stroke="#880e4f" stroke-width="2.5" />
+            <circle cx="86" cy="35" r="8" fill="#ff7eb3" />
+            <ellipse cx="60" cy="66" rx="36" ry="32" fill="url(#pelagem3d)" stroke="#880e4f" stroke-width="2.5" />
+            <ellipse cx="47" cy="44" rx="11" ry="6" transform="rotate(-18 47 44)" fill="rgba(255,255,255,0.65)" />
+            <circle cx="36" cy="70" r="9" fill="url(#bochecha3d)" opacity="0.82" />
+            <circle cx="84" cy="70" r="9" fill="url(#bochecha3d)" opacity="0.82" />
+            <circle cx="46" cy="61" r="5.5" fill="#2b0819" />
+            <circle cx="44.2" cy="59" r="2" fill="#ffffff" />
+            <circle cx="74" cy="61" r="5.5" fill="#2b0819" />
+            <circle cx="72.2" cy="59" r="2" fill="#ffffff" />
+            <ellipse cx="60" cy="68" rx="4.5" ry="3.2" fill="#c2185b" />
+            <path d="M 54 74 Q 60 79 66 74" fill="none" stroke="#880e4f" stroke-width="2.5" stroke-linecap="round" />
+            <ellipse cx="43" cy="92" rx="8.5" ry="5.5" fill="#ffe0ed" stroke="#880e4f" stroke-width="2" />
+            <ellipse cx="77" cy="92" rx="8.5" ry="5.5" fill="#ffe0ed" stroke="#880e4f" stroke-width="2" />
+          </svg>
+        </div>
 
-        <ellipse cx="60" cy="105" rx="34" ry="8" fill="rgba(105, 8, 56, 0.28)" />
-        <circle
-          cx="60"
-          cy="60"
-          r="50"
-          fill="rgba(255, 255, 255, 0.16)"
-          stroke="url(#anel3d)"
-          stroke-width="3"
-        />
-        <circle cx="34" cy="34" r="15" fill="url(#pelagem3d)" stroke="#880e4f" stroke-width="2.5" />
-        <circle cx="34" cy="35" r="8" fill="#ff7eb3" />
-        <circle cx="86" cy="34" r="15" fill="url(#pelagem3d)" stroke="#880e4f" stroke-width="2.5" />
-        <circle cx="86" cy="35" r="8" fill="#ff7eb3" />
-        <ellipse cx="60" cy="66" rx="36" ry="32" fill="url(#pelagem3d)" stroke="#880e4f" stroke-width="2.5" />
-        <ellipse cx="47" cy="44" rx="11" ry="6" transform="rotate(-18 47 44)" fill="rgba(255,255,255,0.65)" />
-        <circle cx="36" cy="70" r="9" fill="url(#bochecha3d)" opacity="0.82" />
-        <circle cx="84" cy="70" r="9" fill="url(#bochecha3d)" opacity="0.82" />
-        <circle cx="46" cy="61" r="5.5" fill="#2b0819" />
-        <circle cx="44.2" cy="59" r="2" fill="#ffffff" />
-        <circle cx="74" cy="61" r="5.5" fill="#2b0819" />
-        <circle cx="72.2" cy="59" r="2" fill="#ffffff" />
-        <ellipse cx="60" cy="68" rx="4.5" ry="3.2" fill="#c2185b" />
-        <path
-          d="M 54 74 Q 60 79 66 74"
-          fill="none"
-          stroke="#880e4f"
-          stroke-width="2.5"
-          stroke-linecap="round"
-        />
-        <ellipse cx="43" cy="92" rx="8.5" ry="5.5" fill="#ffe0ed" stroke="#880e4f" stroke-width="2" />
-        <ellipse cx="77" cy="92" rx="8.5" ry="5.5" fill="#ffe0ed" stroke="#880e4f" stroke-width="2" />
-      </svg>
+        <div class="brand-3d-texto">
+          <h1 class="titulo-3d" data-texto="PinkPaws 3D">PinkPaws 3D</h1>
+          <p class="subtitulo-3d">Estúdio, Restaurante &amp; Galeria Rosa de Hamsters Fofos</p>
+        </div>
+      </div>
+
+      <nav class="barra-filtros" aria-label="Filtrar hamsters">
+        <button type="button" class="filtro-btn ativo" data-filtro="todos">Todos</button>
+        <button type="button" class="filtro-btn" data-filtro="dormindo">Dormindo</button>
+        <button type="button" class="filtro-btn" data-filtro="comendo">Comendo</button>
+        <button type="button" class="filtro-btn" data-filtro="fofura">Pura Fofura</button>
+        <button type="button" class="filtro-btn" data-filtro="pose para foto">Pose para foto</button>
+        <button type="button" class="filtro-btn btn-executar-hacker" id="btn-executar-invasao">
+          Executar
+        </button>
+      </nav>
     </div>
-
-    <div class="brand-3d-texto">
-      <h1 class="titulo-3d" data-texto="Operação Bochecha">Operação Bochecha</h1>
-      <p class="subtitulo-3d">Estúdio &amp; Galeria Rosa de Hamsters Fofos</p>
-    </div>
-  </div>
-
-  <nav class="barra-filtros" aria-label="Filtrar hamsters">
-    <button type="button" class="filtro-btn ativo" data-filtro="todos">Todos</button>
-    <button type="button" class="filtro-btn" data-filtro="dormindo">Dormindo</button>
-    <button type="button" class="filtro-btn" data-filtro="comendo">Comendo</button>
-    <button type="button" class="filtro-btn" data-filtro="fofura">Pura Fofura</button>
-    <button type="button" class="filtro-btn" data-filtro="pose para foto">Pose para foto</button>
-    <button type="button" id="btn-abrir-desafio-restaurante" class="filtro-btn btn-desafio-restaurante">
-      🍽️ Restaurante Hamster 🔒
-    </button>
-    <button type="button" class="filtro-btn btn-executar-hacker" id="btn-executar-invasao">
-      Executar
-    </button>
-  </nav>
-</header>
+  </header>
 
   <main class="container-galeria">
-    <!-- Painel do Mini-game de Dificuldade Mediana para liberar o Restaurante Hamster -->
-    <section id="painel-desafio-restaurante" class="painel-restaurante-desafio" aria-label="Mini-game para liberar o Restaurante Hamster" hidden>
-      <div class="desafio-restaurante-topo">
-        <div>
-          <h2>🍽️ Desafio: Bistrô das Bochechas (Dificuldade Mediana)</h2>
-          <p id="desafio-subtitulo">Entregue <strong>8 pedidos</strong> em até <strong>25s</strong>! Cada pedido exige 2 ingredientes e tem paciência limitada (máx. 2 falhas).</p>
-        </div>
-        <button type="button" id="btn-fechar-desafio-restaurante" class="btn-rosa-solido">Fechar</button>
-      </div>
-
-      <div class="desafio-hud">
-        <span>📦 Pedidos: <strong id="rest-pedidos">0</strong>/8</span>
-        <span>😤 Falhas: <strong id="rest-falhas">0</strong>/3</span>
-        <span>⏱️ Tempo: <strong id="rest-tempo">25</strong>s</span>
-        <button type="button" id="btn-iniciar-desafio-restaurante" class="btn-rosa-principal">Começar Desafio</button>
-      </div>
-
-      <div id="rest-pedido-atual" class="rest-pedido-card">
-        <p class="rest-cliente-nome" id="rest-cliente-nome">Clique em "Começar Desafio" para atender o primeiro cliente!</p>
-        <div id="rest-receita-alvo" class="rest-receita-alvo" aria-label="Ingredientes do pedido"></div>
-        <div class="rest-paciencia-trilha" aria-hidden="true">
-          <div id="rest-paciencia-barra" class="rest-paciencia-barra" style="width: 100%;"></div>
-        </div>
-        <p id="rest-bandeja-montada" class="rest-bandeja-montada">Bandeja atual: <em>vazia</em></p>
-      </div>
-
-      <div class="rest-controles-cozinha">
-        <div class="rest-ingredientes" role="group" aria-label="Ingredientes da cozinha">
-          <button type="button" class="btn-ingrediente" data-ing="🌻">🌻 Semente</button>
-          <button type="button" class="btn-ingrediente" data-ing="🍓">🍓 Morango</button>
-          <button type="button" class="btn-ingrediente" data-ing="🧀">🧀 Queijinho</button>
-          <button type="button" class="btn-ingrediente" data-ing="🥦">🥦 Brócolis</button>
-        </div>
-        <div class="rest-acoes-prato">
-          <button type="button" id="btn-limpar-bandeja" class="btn-rosa-solido">Limpar bandeja</button>
-          <button type="button" id="btn-entregar-prato" class="btn-rosa-principal">Entregar prato</button>
-        </div>
-      </div>
-
-      <p id="rest-mensagem-feedback" class="rest-feedback" aria-live="polite"></p>
-    </section>
-
-    <!-- Seção Desbloqueada: Restaurante Hamster -->
-    <section id="secao-restaurante-hamster" class="secao-restaurante-desbloqueado" aria-label="Restaurante Hamster" hidden>
-      <div class="cabecalho-restaurante">
-        <span class="selo-desbloqueado">✨ RESTAURANTE DESBLOQUEADO</span>
-        <h2>🍽️ Restaurante Hamster — Bistrô da Bochecha Cheia</h2>
-        <p>Parabéns! Você venceu o desafio e abriu o menu especial com pratos aprovados pelos hamsters.</p>
-      </div>
-      <div id="grid-menu-restaurante" class="grid-menu-restaurante"></div>
-    </section>
-
     <!-- Painel Hacker Rosa dos Gatos + Mini-game Defenda os Petiscos -->
     <section id="painel-hacker-gatos" class="painel-hacker-rosa" aria-label="Painel hacker rosa dos gatos" hidden>
       <div class="hacker-barra-topo">
@@ -167,25 +91,13 @@
         <span id="status-hacker-invasao" class="hacker-status">INVASÃO ATIVA</span>
       </div>
       <div class="hacker-corpo">
-        <p class="hacker-linha-comando">&gt; injetando_patinhas --alvo="operacao-bochecha" --modo="invasao-ativa"</p>
+        <p class="hacker-linha-comando">&gt; injetando_patinhas --alvo="galeria-hamsters" --modo="fofura-maxima"</p>
         <p id="mensagem-hacker-gatos" class="hacker-alerta-principal"></p>
-
-        <div class="hacker-progresso-box" aria-label="Progresso da invasão felina">
-          <div class="hacker-progresso-topo">
-            <span id="hacker-etapa-texto">INJETANDO PAYLOAD DE MIAUS...</span>
-            <strong id="hacker-progresso-pct">0%</strong>
-          </div>
-          <div class="hacker-progresso-trilha">
-            <div id="hacker-progresso-barra" class="hacker-progresso-barra" style="width: 0%;"></div>
-          </div>
-        </div>
-
-        <div id="hacker-logs-lista" class="hacker-logs" aria-label="Logs da invasão">
+        <div class="hacker-logs" aria-label="Logs da invasão">
           <span>[OK] Firewall de bigodes ativado</span>
           <span>[OK] Petiscos de hamster redirecionados</span>
-          <span id="log-estado-invasao">[SCAN] Iniciando varredura na galeria...</span>
+          <span id="log-estado-invasao">[100%] Domínio felino concluído</span>
         </div>
-
         <div class="hacker-acoes">
           <button type="button" id="btn-abrir-minigame" class="btn-hacker-rosa">🐾 Defenda os Petiscos (Mini-game)</button>
           <button type="button" id="btn-repetir-hacker" class="btn-hacker-secundario">Reexecutar invasão</button>
@@ -193,7 +105,6 @@
           <button type="button" id="btn-minimizar-hacker" class="btn-hacker-secundario">Ocultar painel</button>
         </div>
 
-        <!-- Arena do Mini-game Defenda os Petiscos -->
         <div id="minigame-petiscos" class="minigame-box" hidden>
           <div class="minigame-hud">
             <span>🌻 Sementes salvas: <strong id="mg-pontos">0</strong></span>
@@ -205,6 +116,181 @@
             <p id="minigame-aviso-centro" class="minigame-aviso-centro">
               Clique ou toque nas patinhas 🐾 antes que roubem as sementes 🌻!
             </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mini-game Restaurante Hamster -->
+    <section id="restaurante-hamster" class="secao-restaurante-3d" aria-label="Mini-game Restaurante Hamster">
+      <div class="restaurante-cabecalho">
+        <h2>🍽️ Mini-game Restaurante Hamster</h2>
+        <div class="minigame-restaurante-hud">
+          <span>⭐ Pedidos atendidos: <strong id="mg-restaurante-pontos">0</strong></span>
+          <span>🔥 Combo: <strong id="mg-restaurante-combo">0</strong>x</span>
+          <span>📋 Pedido atual: <strong id="mg-pedido-alvo-texto">Aguardando...</strong></span>
+        </div>
+        <p id="status-pedido-restaurante" class="restaurante-status" aria-live="polite">
+          Selecione o item que foi pedido para o garçom e o cliente entrarem em ação!
+        </p>
+
+        <div class="restaurante-controles" role="group" aria-label="Menu de petiscos do restaurante">
+          <button type="button" id="btn-gerar-pedido-aleatorio" class="btn-gerar-pedido-destaque">
+            <span class="dado-gerar" aria-hidden="true">🎲</span>
+            <span>Gerar Novo Pedido</span>
+          </button>
+          <button type="button" class="btn-petisco-menu btn-pedido-restaurante" data-pedido="🌻" data-nome="Semente Dourada">
+            <span class="emoji-petisco" aria-hidden="true">🌻</span>
+            <span>Semente</span>
+          </button>
+          <button type="button" class="btn-petisco-menu btn-pedido-restaurante" data-pedido="🍓" data-nome="Morango Rosado">
+            <span class="emoji-petisco" aria-hidden="true">🍓</span>
+            <span>Morango</span>
+          </button>
+          <button type="button" class="btn-petisco-menu btn-pedido-restaurante" data-pedido="🧁" data-nome="Cupcake de Néctar">
+            <span class="emoji-petisco" aria-hidden="true">🧁</span>
+            <span>Cupcake</span>
+          </button>
+          <button type="button" class="btn-petisco-menu btn-pedido-restaurante" data-pedido="🥕" data-nome="Cenoura Crocante">
+            <span class="emoji-petisco" aria-hidden="true">🥕</span>
+            <span>Cenoura</span>
+          </button>
+          <button type="button" class="btn-petisco-menu btn-pedido-restaurante" data-pedido="🥦" data-nome="Brócolis Fresco">
+            <span class="emoji-petisco" aria-hidden="true">🥦</span>
+            <span>Brócolis</span>
+          </button>
+          <button type="button" class="btn-petisco-menu btn-pedido-restaurante" data-pedido="🌰" data-nome="Noz Dourada">
+            <span class="emoji-petisco" aria-hidden="true">🌰</span>
+            <span>Noz</span>
+          </button>
+          <button type="button" id="btn-limpar-balcao-restaurante" class="btn-limpar-mesa-menu">
+            <span aria-hidden="true">🧹</span>
+            <span>Limpar mesa</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="palco-restaurante-3d" id="palco-restaurante-3d">
+        <!-- Cenário de fundo de restaurante + balcão de cozinha real em CSS -->
+        <div class="cenario-restaurante-fundo" aria-hidden="true">
+          <div class="parede-azulejos"></div>
+          <div class="luzes-restaurante">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="quadro-menu-fundo">MENU • PETISCOS</div>
+
+          <div class="estacao-cozinha-real">
+            <!-- Vapor / fumaça orgânica em camadas CSS -->
+            <div class="vapor-cozinha-css">
+              <span class="vapor-wisp wisp-1"></span>
+              <span class="vapor-wisp wisp-2"></span>
+              <span class="vapor-wisp wisp-3"></span>
+            </div>
+
+            <!-- Hamster chefe com toque de chef esculpida em CSS e frigideira -->
+            <div class="chef-conjunto">
+              <div class="toque-chef-css">
+                <span class="toque-coroa">
+                  <i></i><i></i><i></i>
+                </span>
+                <span class="toque-faixa"></span>
+              </div>
+
+              <div class="cabeca-chef-3d">
+                <div class="orelha-chef esq"></div>
+                <div class="orelha-chef dir"></div>
+                <div class="bochecha-chef esq"></div>
+                <div class="bochecha-chef dir"></div>
+                <div class="olho-chef esq"></div>
+                <div class="olho-chef dir"></div>
+                <div class="nariz-chef"></div>
+                <div class="boca-chef"></div>
+              </div>
+
+              <div class="frigideira-chef-css">
+                <span class="panela-bojo"></span>
+                <span class="panela-cabo"></span>
+              </div>
+            </div>
+
+            <!-- Balcão de cozinha estruturado: cooktop + tampo + armário frontal -->
+            <div class="balcao-cozinha-real">
+              <div class="cooktop-boca"></div>
+              <div class="bancada-topo-cozinha"></div>
+              <div class="corpo-armario-cozinha">
+                <span class="porta-armario"><i></i></span>
+                <span class="porta-armario"><i></i></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="balcao-restaurante-3d" aria-hidden="true"></div>
+
+        <!-- Estação do pedido gerado -->
+        <div id="estacao-pedido-3d" class="estacao-pedido-3d" aria-label="Pedido gerado">
+          <span class="estacao-rotulo">PEDIDO</span>
+          <div id="pedido-pronto-balcao" class="pedido-pronto-balcao" title="Item solicitado no pedido">📋</div>
+          <span id="rotulo-item-pedido" class="rotulo-item-pedido">Sem pedido</span>
+        </div>
+
+        <!-- Hamster Garçom 3D -->
+        <div id="hamster-garcom-3d" class="hamster-3d-stage" hidden aria-hidden="true">
+          <div id="cracha-hamster-garcom" class="cracha-hamster">Pipoca</div>
+          <div id="hamster-garcom-corpo" class="hamster-3d-corpo">
+            <div id="acessorio-hamster-3d" class="acessorio-hamster-3d">🎀</div>
+            <div class="orelha-3d esq"></div>
+            <div class="orelha-3d dir"></div>
+            <div class="cabeca-3d">
+              <div class="bochecha-3d esq"></div>
+              <div class="bochecha-3d dir"></div>
+              <div class="olho-3d esq"></div>
+              <div class="olho-3d dir"></div>
+              <div class="nariz-3d"></div>
+              <div class="boca-3d"></div>
+            </div>
+            <div class="avental-3d">🍽️</div>
+            <div class="pata-3d esq"></div>
+            <div class="pata-3d dir"></div>
+
+            <div id="bandeja-na-mao-3d" class="bandeja-carregada-3d" hidden>
+              <span id="item-pedido-bandeja-mao" class="item-pedido-3d">🌻</span>
+              <div class="base-bandeja-3d"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hamster Cliente 3D -->
+        <div id="hamster-cliente-3d" class="hamster-3d-stage cliente-stage" hidden aria-hidden="true">
+          <div id="cracha-hamster-cliente" class="cracha-hamster cliente-cracha">Jujuba</div>
+          <div id="hamster-cliente-corpo" class="hamster-3d-corpo cliente-corpo">
+            <div id="acessorio-hamster-cliente" class="acessorio-hamster-3d">🌸</div>
+            <div class="orelha-3d esq"></div>
+            <div class="orelha-3d dir"></div>
+            <div class="cabeca-3d">
+              <div class="bochecha-3d esq"></div>
+              <div class="bochecha-3d dir"></div>
+              <div class="olho-3d esq"></div>
+              <div class="olho-3d dir"></div>
+              <div class="nariz-3d"></div>
+              <div id="boca-hamster-cliente" class="boca-3d"></div>
+            </div>
+            <div class="avental-3d cliente-roupa">🛍️</div>
+            <div class="pata-3d esq"></div>
+            <div class="pata-3d dir"></div>
+
+            <div id="pedido-na-mao-cliente-3d" class="bandeja-carregada-3d" hidden>
+              <span id="item-pedido-cliente-mao" class="item-pedido-3d">🌻</span>
+              <div class="base-bandeja-3d"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mesa de entrega -->
+        <div id="mesa-entrega-3d" class="mesa-entrega-3d" aria-label="Bandejas na mesa do cliente">
+          <div id="bandejas-entregues-lista" class="bandejas-entregues-lista"></div>
+          <div class="tampo-mesa-entrega">
+            <span class="mesa-rotulo">MESA DO CLIENTE</span>
           </div>
         </div>
       </div>
@@ -243,11 +329,11 @@
 
   <!-- Widget Flutuante: Alimentar o Hamster -->
   <aside id="widget-alimentar" class="widget-alimentar" aria-label="Alimentar o hamster">
-    <button type="button" id="btn-toggle-widget-hamster" class="widget-toggle" aria-expanded="true">
+    <button type="button" id="btn-toggle-widget-hamster" class="widget-toggle" aria-expanded="false">
       <span id="widget-hamster-mini-icone">🐹</span>
-      <span>Alimentar Hamster</span>
+      <span>Alimentar (20%)</span>
     </button>
-    <div id="widget-alimentar-corpo" class="widget-corpo">
+    <div id="widget-alimentar-corpo" class="widget-corpo" hidden>
       <div class="widget-barra-info">
         <span>Nível de Fofura</span>
         <strong id="texto-nivel-fofura">20%</strong>
@@ -256,17 +342,17 @@
         <div id="barra-fofura-preenchimento" class="barra-fofura-preenchimento" style="width: 20%;"></div>
       </div>
 
-      <div id="zona-boca-hamster" class="zona-hamster-pet" title="Arraste uma comida até aqui ou clique nos petiscos">
+      <div id="zona-boca-hamster" class="zona-hamster-pet" title="Clique nos petiscos para alimentar">
         <div id="avatar-hamster-pet" class="avatar-hamster-pet">🐹</div>
-        <p id="fala-hamster-pet" class="fala-hamster-pet">Arraste uma semente ou morango para mim!</p>
+        <p id="fala-hamster-pet" class="fala-hamster-pet">Clique em uma semente ou morango para mim!</p>
       </div>
 
       <div class="bandeja-petiscos" aria-label="Petiscos disponíveis">
-        <button type="button" class="item-comida" draggable="true" data-comida="semente" data-ganho="12" title="Arraste ou clique para dar semente">
-          🌻 Semente (+12%)
+        <button type="button" class="item-comida" data-comida="semente" data-ganho="10">
+          🌻 Semente (+10%)
         </button>
-        <button type="button" class="item-comida" draggable="true" data-comida="morango" data-ganho="20" title="Arraste ou clique para dar morango">
-          🍓 Morango (+20%)
+        <button type="button" class="item-comida" data-comida="morango" data-ganho="15">
+          🍓 Morango (+15%)
         </button>
       </div>
     </div>
@@ -287,7 +373,6 @@
 
       <div id="painel-certificado" class="painel-certificado" hidden>
         <div class="certificado-controles">
-          <label for="input-titulo-certificado" class="sr-only">Título do selo</label>
           <select id="select-tipo-moldura" class="campo-rosa">
             <option value="certificado">🏆 Certificado Oficial de Fofura</option>
             <option value="meme">😂 Modo Meme Rosado</option>
@@ -299,8 +384,11 @@
             maxlength="70"
             placeholder="Escreva uma legenda fofa ou engraçada..."
           />
+          <button type="button" id="btn-gerar-frase-meme" class="btn-rosa-solido" hidden>
+            🎲 Gerar frase aleatória
+          </button>
           <button type="button" id="btn-baixar-certificado" class="btn-rosa-principal">
-            ⬇️ Baixar Imagem Pronta
+            Adicionar Certificado
           </button>
         </div>
         <canvas id="canvas-certificado" class="canvas-certificado" width="600" height="720"></canvas>
@@ -326,7 +414,7 @@
   </aside>
 
   <footer class="rodape-rosa">
-    <p>Operação Bochecha — Criado e desenvolvido por Lucas Ramalho Gavasso Trizote.</p>
+    <p>PinkPaws 3D — Criado e desenvolvido por Lucas Ramalho Gavasso Trizote.</p>
   </footer>
 
   <script src="./script.js"></script>
